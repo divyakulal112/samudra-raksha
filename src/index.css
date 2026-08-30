@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* =====================================================
+   SAMUDRARAKSHA - ROYAL OCEAN BACKGROUND
+   ===================================================== */
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #020617;
+}
+
+/* Royal ocean atmosphere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(0, 200, 255, 0.12),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(0, 100, 255, 0.10),
+      transparent 30%
+    );
+
+  animation: oceanGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes oceanGlow {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tiny floating bubbles */
+body::after {
+  content: "·  ·     ·       ·  ·          ·     ·";
+
+  position: fixed;
+  left: 0;
+  bottom: -30px;
+
+  width: 100%;
+  height: 100px;
+
+  z-index: 9998;
+  pointer-events: none;
+
+  color: rgba(103, 232, 249, 0.25);
+  font-size: 28px;
+  letter-spacing: 25px;
+  white-space: nowrap;
+
+  animation: bubbles 12s linear infinite;
+}
+
+@keyframes bubbles {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.7;
+  }
+
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+/* Subtle button shine */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+
+  width: 50%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+button:hover::before {
+  left: 150%;
+  transition: left 0.8s ease;
+}
+
+/* Small click sparkle */
+button:active::after {
+  content: "✦";
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  color: white;
+  font-size: 16px;
+  pointer-events: none;
+
+  animation: sparkle 0.45s ease-out;
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #164e63;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0891b2;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
