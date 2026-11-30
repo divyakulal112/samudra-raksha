@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 
 import Login from "./pages/Login";
 import FishermanDashboard from "./pages/FishermanDashboard";
@@ -95,6 +96,7 @@ function App() {
           </Routes>
         </div>
       </div>
+      <Analytics />
     </BrowserRouter>
   );
 }
